@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://cr047264ensk6"]
 
-[ext_resource type="Script" uid="uid://b5pjullmgycm8" path="res://Scripts/player_cat.gd" id="1_pt1c8"]
+[ext_resource type="Script" uid="uid://b5pjullmgycm8" path="res://Scripts/Player/player_cat.gd" id="1_pt1c8"]
 [ext_resource type="Texture2D" uid="uid://bhsiyryeonqdj" path="res://Assets/Sprites/Cat-Sheet.png" id="1_u34w4"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_skgwp"]
@@ -38,6 +38,14 @@ region = Rect2(32, 1184, 32, 32)
 [sub_resource type="AtlasTexture" id="AtlasTexture_13s66"]
 atlas = ExtResource("1_u34w4")
 region = Rect2(0, 1184, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_decau"]
+atlas = ExtResource("1_u34w4")
+region = Rect2(128, 896, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kpl48"]
+atlas = ExtResource("1_u34w4")
+region = Rect2(160, 896, 32, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_hf461"]
 atlas = ExtResource("1_u34w4")
@@ -248,10 +256,16 @@ animations = [{
 }, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_13s66")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_decau")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kpl48")
 }],
 "loop": 0,
 "name": &"death",
-"speed": 5.0
+"speed": 8.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -440,8 +454,7 @@ script = ExtResource("1_pt1c8")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1433015675]
 sprite_frames = SubResource("SpriteFrames_7rk3r")
-animation = &"fall"
-frame_progress = 1.0
+animation = &"idle"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=5449776]
 position = Vector2(2.4, 10)

@@ -11,6 +11,7 @@ enum State {
 @export var wait_time_buffer_jump : float = 0.15
 @export var wait_time_jumping : float = 0.3
 @export var gravity_scale : float = 2
+@export var wait_time_reload : float = 1
 var speed : float = 300.0
 var state : State = State.IDLE
 var is_can_change_animation : bool = true
@@ -18,6 +19,7 @@ var can_jump : bool = false
 var is_pressed_jump : bool = false
 var timer_coyote_jump_started : bool = false
 var is_jumping : bool = false
+var is_dead : bool = false
 @onready var animated_sprite : AnimatedSprite2D = $AnimatedSprite2D
 @onready var timer_coyote_jump : Timer = $Timers/CoyoteJumpTimer
 @onready var timer_buffer_jump : Timer = $Timers/PressedJumpTimer
@@ -25,16 +27,16 @@ var is_jumping : bool = false
 
 #--------------------------------------------- Ready Handle
 func _ready() -> void:
-	if not animated_sprite.animation_finished.is_connected(animation_finish):
-		animated_sprite.animation_finished.connect(animation_finish)
-
+	preparation_animation_finished()
 	preparation_coyote_jump_timer()
 	preparation_buffer_jump()
 	preparation_jumping()
+	preparation_death_hit()
 
 #--------------------------------------------- Physics Handle
 
 func _physics_process(delta: float) -> void:
+	velocity.x = 0
 	# Add the gravity.
 	if not is_on_floor():
 		if not timer_coyote_jump_started:
@@ -42,6 +44,8 @@ func _physics_process(delta: float) -> void:
 		velocity += get_gravity() * delta * gravity_scale
 
 	else:
+		if is_dead:
+			change_state(State.DEATH)
 		coyote_jump_reset()
 
 	if not can_move():
@@ -58,7 +62,7 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 
 func can_move() -> bool :
-	if state == State.DEATH or state == State.HIT:
+	if state == State.DEATH or state == State.HIT or is_dead:
 		return false
 	return true
 
@@ -121,10 +125,17 @@ func update_flip_h() -> void:
 		if not animated_sprite.flip_h:
 			animated_sprite.flip_h = true
 
-#----------------------------------------- Finish Animation Handle
-func animation_finish() -> void:
-	pass
+#----------------------------------------- Animation Finished Handle
+func animation_finished() -> void:
+	if animated_sprite.animation == "death":
+		PlayerManager.reset()
+		await get_tree().create_timer(wait_time_reload).timeout
+		# TODO change this to save point
+		get_tree().reload_current_scene()
 
+func preparation_animation_finished() -> void:
+	if not animated_sprite.animation_finished.is_connected(animation_finished):
+		animated_sprite.animation_finished.connect(animation_finished)
 
 #----------------------------------------- Coyote Jump Handle
 func coyote_jump_reset() -> void:
@@ -209,3 +220,34 @@ func movement() -> void:
 		velocity.x = direction * speed
 	else:
 		velocity.x = move_toward(velocity.x, 0, speed)
+
+#-------------------------------------- Death Hit Handle
+func death() -> void:
+	is_dead = true
+	# reset every thing
+	jumping_reset()
+	buffer_jump_reset()
+	coyote_jump_reset()
+
+func hit() -> void:
+	pass
+
+func preparation_death_hit() -> void:
+	if not PlayerManager.player_dead.is_connected(death):
+		PlayerManager.player_dead.connect(death)
+	if not PlayerManager.player_get_hurt.is_connected(hit):
+		PlayerManager.player_get_hurt.connect(hit)
+
+#-------------------------------------- Damage Handle
+func take_damage(_value : float) -> void:
+	PlayerManager.decrease_health(_value)
+
+
+
+#-------------------------------------- Input Handle
+func _unhandled_input(_event: InputEvent) -> void:
+	# BEGIN DEBUG
+	if OS.is_debug_build():
+		if _event.is_action_pressed("death"):
+			PlayerManager.decrease_health(1000)
+	# END DEBUG
