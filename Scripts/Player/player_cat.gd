@@ -4,6 +4,7 @@ enum State {
 	IDLE , WALK , RUN , HIT , DEATH , JUMP , FALL
 }
 
+@export var health_edge : float = 30.0
 @export var walk_speed : float = 200
 @export var run_speed : float = 360
 @export var jump_velocity : float = -400.0
@@ -247,12 +248,12 @@ func hit() -> void:
 	change_state(State.HIT)
 
 func change_health(_value : float) -> void:
-	if _value >= 30:
+	if _value >= health_edge:
 		shader.set_shader_parameter(
 			"red_percent" , 0.0
 		)
 		print_debug("Health Is Great!")
-	elif _value < 30 and _value > 0 :
+	elif _value < health_edge and _value > 0 :
 		shader.set_shader_parameter(
 			"red_percent" , 0.5
 		)
