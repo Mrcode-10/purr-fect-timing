@@ -8,13 +8,16 @@ enum State {
 @export var run_speed : float = 360
 @export var jump_velocity : float = -400.0
 @export var wait_time_coyote_jump : float = 0.3
+@export var wait_time_buffer_jump : float = 0.15
 var speed : float = 300.0
 var state : State = State.IDLE
 var is_can_change_animation : bool = true
 var can_jump : bool = false
+var is_pressed_jump : bool = false
 var timer_coyote_jump_started : bool = false
 @onready var animated_sprite : AnimatedSprite2D = $AnimatedSprite2D
 @onready var timer_coyote_jump : Timer = $Timers/CoyoteJumpTimer
+@onready var timer_buffer_jump : Timer = $Timers/PressedJumpTimer
 
 #--------------------------------------------- Ready Handle
 func _ready() -> void:
@@ -22,6 +25,7 @@ func _ready() -> void:
 		animated_sprite.animation_finished.connect(animation_finish)
 
 	preparation_coyote_jump_timer()
+	preparation_buffer_jump()
 
 #--------------------------------------------- Physics Handle
 
@@ -40,10 +44,13 @@ func _physics_process(delta: float) -> void:
 			return
 
 	# Handle jump.
-	if Input.is_action_just_pressed("jump") and can_jump:
+	if Input.is_action_just_pressed("jump"):
+		buffer_jump_start()
+	if is_pressed_jump and can_jump:
 		velocity.y = jump_velocity
 		# TODO
 		can_jump = false
+		buffer_jump_reset()
 
 	# Get the input direction and handle the movement/deceleration.
 	# As good practice, you should replace UI actions with custom gameplay actions.
@@ -149,3 +156,22 @@ func preparation_coyote_jump_timer() -> void:
 
 
 #---------------------------------------------- Buffer Jump
+func buffer_jump_reset() -> void:
+	is_pressed_jump = false
+	if not timer_buffer_jump.is_stopped():
+		timer_buffer_jump.stop()
+
+func buffer_jump_start() -> void:
+	is_pressed_jump = true
+	if not timer_buffer_jump.is_stopped():
+		timer_buffer_jump.stop()
+	timer_buffer_jump.start()
+
+func buffer_jump_timeout() -> void:
+	is_pressed_jump = false
+
+func preparation_buffer_jump() -> void:
+	if not timer_buffer_jump.timeout.is_connected(buffer_jump_timeout):
+		timer_buffer_jump.timeout.connect(buffer_jump_timeout)
+	timer_buffer_jump.one_shot = true
+	timer_buffer_jump.wait_time = wait_time_buffer_jump
