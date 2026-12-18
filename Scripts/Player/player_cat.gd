@@ -25,6 +25,7 @@ var shader : ShaderMaterial
 @onready var timer_coyote_jump : Timer = $Timers/CoyoteJumpTimer
 @onready var timer_buffer_jump : Timer = $Timers/PressedJumpTimer
 @onready var timer_jumping : Timer = $Timers/JumpingTimer
+@onready var particle_animated_sprite : AnimatedSprite2D = $AnimatedSprite2D2
 
 #--------------------------------------------- Ready Handle
 func _ready() -> void:
@@ -138,9 +139,17 @@ func animation_finished() -> void:
 		is_can_change_animation = true
 		update_animation()
 
+func particle_animation_finished() -> void:
+	particle_animated_sprite.set_deferred(
+		"visible" , false
+	)
+
 func preparation_animation_finished() -> void:
 	if not animated_sprite.animation_finished.is_connected(animation_finished):
 		animated_sprite.animation_finished.connect(animation_finished)
+	if not particle_animated_sprite.animation_finished.is_connected(particle_animation_finished):
+		particle_animated_sprite.animation_finished.connect(particle_animation_finished)
+	particle_animated_sprite.set_deferred("visible",false)
 
 #----------------------------------------- Coyote Jump Handle
 func coyote_jump_reset() -> void:
@@ -253,6 +262,10 @@ func change_health(_value : float) -> void:
 			"red_percent" , 0.0
 		)
 
+func increase_health() -> void:
+	particle_animated_sprite.set_deferred("visible" , true)
+	particle_animated_sprite.play("default")
+
 func preparation_death_hit() -> void:
 	if not PlayerManager.player_dead.is_connected(death):
 		PlayerManager.player_dead.connect(death)
@@ -260,6 +273,8 @@ func preparation_death_hit() -> void:
 		PlayerManager.player_get_hurt.connect(hit)
 	if not PlayerManager.change_health.is_connected(change_health):
 		PlayerManager.change_health.connect(change_health)
+	if not PlayerManager.health_increase_signal.is_connected(increase_health):
+		PlayerManager.health_increase_signal.connect(increase_health)
 
 #-------------------------------------- Damage Handle
 func take_damage(_value : float) -> void:

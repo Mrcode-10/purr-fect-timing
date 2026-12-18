@@ -3,6 +3,7 @@ extends Node
 signal change_health(value)
 signal player_dead
 signal player_get_hurt
+signal health_increase_signal
 
 var health : float = 100 :
 	set(value):
@@ -28,6 +29,7 @@ func decrease_health(_value : float) -> void:
 func increase_health(_value : float) -> void:
 	if _is_player_alive:
 		health = minf(health + _value , 100)
+		health_increase_signal.emit()
 
 func _i_frame_start() -> void:
 	_can_get_damage = false
