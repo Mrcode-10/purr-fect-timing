@@ -450,3 +450,5 @@ shape = SubResource("CapsuleShape2D_g3hwh")
 [node name="Timers" type="Node" parent="." unique_id=1351871730]
 
 [node name="CoyoteJumpTimer" type="Timer" parent="Timers" unique_id=251546576]
+
+[node name="PressedJumpTimer" type="Timer" parent="Timers" unique_id=64702486]
