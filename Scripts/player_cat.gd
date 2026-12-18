@@ -49,25 +49,10 @@ func _physics_process(delta: float) -> void:
 			return
 
 	# Handle jump.
-	if Input.is_action_just_pressed("jump"):
-		buffer_jump_start()
-	if is_pressed_jump and can_jump:
-		can_jump = false
-		buffer_jump_reset()
-		jumping_start()
-	if is_jumping:
-		velocity.y = jump_velocity
-	if Input.is_action_just_released("jump"):
-		jumping_reset()
+	jump()
 
-	# Get the input direction and handle the movement/deceleration.
-	# As good practice, you should replace UI actions with custom gameplay actions.
-	var direction := Input.get_axis("move_left", "move_right")
-	set_speed_velocity()
-	if direction:
-		velocity.x = direction * speed
-	else:
-		velocity.x = move_toward(velocity.x, 0, speed)
+	# Movement Handle
+	movement()
 
 	update_animation()
 	move_and_slide()
@@ -203,3 +188,24 @@ func preparation_jumping() -> void:
 		timer_jumping.timeout.connect(jumping_timer_timeout)
 	timer_jumping.one_shot = true
 	timer_jumping.wait_time = wait_time_jumping
+
+#--------------------------------------- Movement Jump Handle
+func jump() -> void:
+	if Input.is_action_just_pressed("jump"):
+		buffer_jump_start()
+	if is_pressed_jump and can_jump:
+		can_jump = false
+		buffer_jump_reset()
+		jumping_start()
+	if is_jumping:
+		velocity.y = jump_velocity
+	if Input.is_action_just_released("jump"):
+		jumping_reset()
+
+func movement() -> void:
+	var direction := Input.get_axis("move_left", "move_right")
+	set_speed_velocity()
+	if direction:
+		velocity.x = direction * speed
+	else:
+		velocity.x = move_toward(velocity.x, 0, speed)
