@@ -446,3 +446,7 @@ frame_progress = 1.0
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=5449776]
 position = Vector2(2.4, 10)
 shape = SubResource("CapsuleShape2D_g3hwh")
+
+[node name="Timers" type="Node" parent="." unique_id=1351871730]
+
+[node name="CoyoteJumpTimer" type="Timer" parent="Timers" unique_id=251546576]
