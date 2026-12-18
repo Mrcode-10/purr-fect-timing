@@ -2,6 +2,11 @@
 
 [ext_resource type="Script" uid="uid://b5pjullmgycm8" path="res://Scripts/Player/player_cat.gd" id="1_pt1c8"]
 [ext_resource type="Texture2D" uid="uid://bhsiyryeonqdj" path="res://Assets/Sprites/Cat-Sheet.png" id="1_u34w4"]
+[ext_resource type="Shader" uid="uid://xjj416u2uc3y" path="res://Scenes/Player/player_cat.gdshader" id="2_hbxoi"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_pt1c8"]
+shader = ExtResource("2_hbxoi")
+shader_parameter/red_percent = 0.0
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_skgwp"]
 atlas = ExtResource("1_u34w4")
@@ -453,6 +458,7 @@ collision_layer = 2
 script = ExtResource("1_pt1c8")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1433015675]
+material = SubResource("ShaderMaterial_pt1c8")
 sprite_frames = SubResource("SpriteFrames_7rk3r")
 animation = &"idle"
 
