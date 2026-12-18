@@ -20,6 +20,7 @@ var is_pressed_jump : bool = false
 var timer_coyote_jump_started : bool = false
 var is_jumping : bool = false
 var is_dead : bool = false
+var shader : ShaderMaterial
 @onready var animated_sprite : AnimatedSprite2D = $AnimatedSprite2D
 @onready var timer_coyote_jump : Timer = $Timers/CoyoteJumpTimer
 @onready var timer_buffer_jump : Timer = $Timers/PressedJumpTimer
@@ -27,6 +28,7 @@ var is_dead : bool = false
 
 #--------------------------------------------- Ready Handle
 func _ready() -> void:
+	shader = animated_sprite.material as ShaderMaterial
 	preparation_animation_finished()
 	preparation_coyote_jump_timer()
 	preparation_buffer_jump()
@@ -132,6 +134,9 @@ func animation_finished() -> void:
 		await get_tree().create_timer(wait_time_reload).timeout
 		# TODO change this to save point
 		get_tree().reload_current_scene()
+	elif animated_sprite.animation == "hurt":
+		is_can_change_animation = true
+		update_animation()
 
 func preparation_animation_finished() -> void:
 	if not animated_sprite.animation_finished.is_connected(animation_finished):
@@ -221,7 +226,7 @@ func movement() -> void:
 	else:
 		velocity.x = move_toward(velocity.x, 0, speed)
 
-#-------------------------------------- Death Hit Handle
+#-------------------------------------- Player Manager Handle
 func death() -> void:
 	is_dead = true
 	# reset every thing
@@ -230,13 +235,31 @@ func death() -> void:
 	coyote_jump_reset()
 
 func hit() -> void:
-	pass
+	change_state(State.HIT)
+
+func change_health(_value : float) -> void:
+	if _value >= 30:
+		shader.set_shader_parameter(
+			"red_percent" , 0.0
+		)
+		print_debug("Health Is Great!")
+	elif _value < 30 and _value > 0 :
+		shader.set_shader_parameter(
+			"red_percent" , 0.5
+		)
+		print_debug("Health Is Bad")
+	elif _value <= 0:
+		shader.set_shader_parameter(
+			"red_percent" , 0.0
+		)
 
 func preparation_death_hit() -> void:
 	if not PlayerManager.player_dead.is_connected(death):
 		PlayerManager.player_dead.connect(death)
 	if not PlayerManager.player_get_hurt.is_connected(hit):
 		PlayerManager.player_get_hurt.connect(hit)
+	if not PlayerManager.change_health.is_connected(change_health):
+		PlayerManager.change_health.connect(change_health)
 
 #-------------------------------------- Damage Handle
 func take_damage(_value : float) -> void:
@@ -250,4 +273,8 @@ func _unhandled_input(_event: InputEvent) -> void:
 	if OS.is_debug_build():
 		if _event.is_action_pressed("death"):
 			PlayerManager.decrease_health(1000)
+		elif _event.is_action_pressed("debug_hurt"):
+			PlayerManager.decrease_health(20)
+		elif _event.is_action_pressed("debug_increase_health"):
+			PlayerManager.increase_health(20)
 	# END DEBUG
