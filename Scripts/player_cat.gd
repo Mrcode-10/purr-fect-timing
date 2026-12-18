@@ -9,15 +9,19 @@ enum State {
 @export var jump_velocity : float = -400.0
 @export var wait_time_coyote_jump : float = 0.3
 @export var wait_time_buffer_jump : float = 0.15
+@export var wait_time_jumping : float = 0.3
+@export var gravity_scale : float = 2
 var speed : float = 300.0
 var state : State = State.IDLE
 var is_can_change_animation : bool = true
 var can_jump : bool = false
 var is_pressed_jump : bool = false
 var timer_coyote_jump_started : bool = false
+var is_jumping : bool = false
 @onready var animated_sprite : AnimatedSprite2D = $AnimatedSprite2D
 @onready var timer_coyote_jump : Timer = $Timers/CoyoteJumpTimer
 @onready var timer_buffer_jump : Timer = $Timers/PressedJumpTimer
+@onready var timer_jumping : Timer = $Timers/JumpingTimer
 
 #--------------------------------------------- Ready Handle
 func _ready() -> void:
@@ -26,6 +30,7 @@ func _ready() -> void:
 
 	preparation_coyote_jump_timer()
 	preparation_buffer_jump()
+	preparation_jumping()
 
 #--------------------------------------------- Physics Handle
 
@@ -34,7 +39,7 @@ func _physics_process(delta: float) -> void:
 	if not is_on_floor():
 		if not timer_coyote_jump_started:
 			coyote_jump_start()
-		velocity += get_gravity() * delta
+		velocity += get_gravity() * delta * gravity_scale
 
 	else:
 		coyote_jump_reset()
@@ -47,10 +52,13 @@ func _physics_process(delta: float) -> void:
 	if Input.is_action_just_pressed("jump"):
 		buffer_jump_start()
 	if is_pressed_jump and can_jump:
-		velocity.y = jump_velocity
-		# TODO
 		can_jump = false
 		buffer_jump_reset()
+		jumping_start()
+	if is_jumping:
+		velocity.y = jump_velocity
+	if Input.is_action_just_released("jump"):
+		jumping_reset()
 
 	# Get the input direction and handle the movement/deceleration.
 	# As good practice, you should replace UI actions with custom gameplay actions.
@@ -175,3 +183,23 @@ func preparation_buffer_jump() -> void:
 		timer_buffer_jump.timeout.connect(buffer_jump_timeout)
 	timer_buffer_jump.one_shot = true
 	timer_buffer_jump.wait_time = wait_time_buffer_jump
+
+#---------------------------------------- Jumping Handle
+func jumping_timer_timeout() -> void:
+	is_jumping = false
+
+func jumping_start() -> void:
+	if timer_jumping.is_stopped():
+		timer_jumping.start()
+	is_jumping = true
+
+func jumping_reset() -> void:
+	if not timer_jumping.is_stopped():
+		timer_jumping.stop()
+	is_jumping = false
+
+func preparation_jumping() -> void:
+	if not timer_jumping.timeout.is_connected(jumping_timer_timeout):
+		timer_jumping.timeout.connect(jumping_timer_timeout)
+	timer_jumping.one_shot = true
+	timer_jumping.wait_time = wait_time_jumping
