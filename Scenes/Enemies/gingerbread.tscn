@@ -4,6 +4,12 @@
 [ext_resource type="Texture2D" uid="uid://djnvxl2yvmhok" path="res://Assets/Sprites/Gingerbread/Christmas_Gingerbread_Idle.png" id="2_h5dgm"]
 [ext_resource type="Texture2D" uid="uid://bsa0uh3o03de6" path="res://Assets/Sprites/Gingerbread/Christmas_Gingerbread_Move.png" id="3_r8cjh"]
 [ext_resource type="Texture2D" uid="uid://b3x16ky5xqoon" path="res://Assets/Sprites/particle_spritesheet.png" id="4_144ia"]
+[ext_resource type="Shader" uid="uid://c4kwbh7qv6ofa" path="res://Shader/enemy_base.gdshader" id="5_gqig4"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_5nib4"]
+resource_local_to_scene = true
+shader = ExtResource("5_gqig4")
+shader_parameter/red_percent = 0.0
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_r8cjh"]
 atlas = ExtResource("2_h5dgm")
@@ -247,20 +253,26 @@ animations = [{
 radius = 15.0
 height = 60.0
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_r8cjh"]
+shader = ExtResource("5_gqig4")
+shader_parameter/red_percent = 0.0
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_4lx4x"]
 size = Vector2(34, 41)
 
 [node name="GingerbreadBody" type="CharacterBody2D" unique_id=1999942570]
 collision_layer = 4
 script = ExtResource("1_r8cjh")
+max_health = 40.0
 damage = 20.0
 speed = 150.0
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=981413643]
+material = SubResource("ShaderMaterial_5nib4")
 scale = Vector2(2, 2)
 sprite_frames = SubResource("SpriteFrames_r8cjh")
 animation = &"idle"
-frame_progress = 0.14844546
+frame_progress = 0.155551
 
 [node name="ParticleSprite" type="AnimatedSprite2D" parent="." unique_id=1050179161]
 position = Vector2(-0.99999976, -12)
@@ -289,6 +301,7 @@ position = Vector2(-25, 24)
 target_position = Vector2(0, 14)
 
 [node name="RayCastRightBottom" type="RayCast2D" parent="RayCastNodes" unique_id=1432901407]
+material = SubResource("ShaderMaterial_r8cjh")
 position = Vector2(28, 24)
 target_position = Vector2(0, 14)
 
