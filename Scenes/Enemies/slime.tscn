@@ -2,8 +2,14 @@
 
 [ext_resource type="Script" uid="uid://xtedp6t50l28" path="res://Scripts/Enemies/enemy_base.gd" id="1_4lx4x"]
 [ext_resource type="Texture2D" uid="uid://bfsle1yun8k70" path="res://Assets/Sprites/Slime/Christmas_Slime_Idle.png" id="1_c2nj3"]
+[ext_resource type="Shader" uid="uid://c4kwbh7qv6ofa" path="res://Shader/enemy_base.gdshader" id="2_hm6tv"]
 [ext_resource type="Texture2D" uid="uid://ba2jr8qlvbqsu" path="res://Assets/Sprites/Slime/Christmas_Slime_Move.png" id="2_pm37t"]
 [ext_resource type="Texture2D" uid="uid://b3x16ky5xqoon" path="res://Assets/Sprites/particle_spritesheet.png" id="4_6kvin"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_gqig4"]
+resource_local_to_scene = true
+shader = ExtResource("2_hm6tv")
+shader_parameter/red_percent = 0.0
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_pm37t"]
 atlas = ExtResource("1_c2nj3")
@@ -253,6 +259,7 @@ script = ExtResource("1_4lx4x")
 speed = 200.0
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=981413643]
+material = SubResource("ShaderMaterial_gqig4")
 scale = Vector2(2, 2)
 sprite_frames = SubResource("SpriteFrames_larvs")
 animation = &"idle"

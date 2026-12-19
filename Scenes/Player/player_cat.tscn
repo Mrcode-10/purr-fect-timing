@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://b5pjullmgycm8" path="res://Scripts/Player/player_cat.gd" id="1_pt1c8"]
 [ext_resource type="Texture2D" uid="uid://bhsiyryeonqdj" path="res://Assets/Sprites/Cat-Sheet.png" id="1_u34w4"]
-[ext_resource type="Shader" uid="uid://xjj416u2uc3y" path="res://Scenes/Player/player_cat.gdshader" id="2_hbxoi"]
+[ext_resource type="Shader" uid="uid://xjj416u2uc3y" path="res://Shader/player_cat.gdshader" id="2_hbxoi"]
 [ext_resource type="Texture2D" uid="uid://deao4a032dxqy" path="res://Assets/Sprites/heart_sprite_sheet.png" id="4_g3hwh"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_pt1c8"]

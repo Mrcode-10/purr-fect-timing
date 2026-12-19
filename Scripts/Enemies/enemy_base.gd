@@ -6,7 +6,7 @@ enum State {
 	IDLE , MOVE , DEATH
 }
 
-@export var health : float = 10
+@export var max_health : float = 10
 @export var damage : float = 10.0
 @export var speed : float = 300.0
 @export var wait_time_damage : float = 0.5
@@ -16,6 +16,8 @@ var is_invulnerable_or_dead : bool = false
 var is_dead : bool = false
 var direction : float = 1.0
 var is_on_screen : bool = false
+var shader : ShaderMaterial
+var health : float
 @onready var animated_sprite : AnimatedSprite2D = $AnimatedSprite2D
 @onready var ray_cast_left : RayCast2D = $RayCastNodes/RayCastLeft
 @onready var ray_cast_right : RayCast2D = $RayCastNodes/RayCastRight
@@ -36,6 +38,8 @@ func _ready() -> void:
 	preparation_visible_on_screen()
 	preparation_area_damage()
 	preparation_damage_timer()
+	shader = animated_sprite.material as ShaderMaterial
+	health = max_health
 
 #------------------------------------------- Physics Handle
 
@@ -108,16 +112,22 @@ func preparation_visible_on_screen() -> void:
 
 #------------------------------------ Take Damage Handle
 func take_damage(damage_number:float) -> void :
-	# DEBUG BEGIN
-	if OS.is_debug_build():
-		print("Enemy 3 get damage from player : enemy side")
-	# DEBUG END
 	if not is_invulnerable_or_dead and not is_dead :
 		health = maxf(health-damage_number,0)
 		# Death handle
 		if health == 0 :
 			is_dead = true
 			death()
+		if shader == null :
+			return
+		if health > max_health/2 :
+			shader.set_shader_parameter(
+				"red_percent" , 0.0
+			)
+		elif health > 0 and health <= max_health / 2:
+			shader.set_shader_parameter(
+				"red_percent" , 0.5
+			)
 
 
 #--------------------------------- Death Handle
