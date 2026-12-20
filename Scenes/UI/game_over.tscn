@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://dw0af0j0mo3rn" path="res://Scripts/UI/game_over.gd" id="1_jqelu"]
 [ext_resource type="Texture2D" uid="uid://d2i1ac4gyjwh0" path="res://Assets/Sprites/skeleton_head._v2_scritmas.png" id="1_jxkuk"]
 [ext_resource type="PackedScene" uid="uid://4e3sawfplg8y" path="res://Scenes/snow_particles_gpu.tscn" id="2_wpaxx"]
+[ext_resource type="AudioStream" uid="uid://byg8vrvycc41f" path="res://Assets/Audioes/Inspiration.ogg" id="4_w88jv"]
 
 [sub_resource type="Animation" id="Animation_jqelu"]
 length = 0.001
@@ -225,3 +226,8 @@ autoplay = &"animation"
 [node name="LabelsAnimationPlayer" type="AnimationPlayer" parent="." unique_id=106996723]
 libraries/ = SubResource("AnimationLibrary_aqsr4")
 autoplay = &"animation"
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1306176460]
+stream = ExtResource("4_w88jv")
+autoplay = true
+parameters/looping = true
