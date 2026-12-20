@@ -1,0 +1,188 @@
+[gd_scene format=3 uid="uid://m3dob7c25kxd"]
+
+[ext_resource type="Script" uid="uid://dxphjqox1cap4" path="res://Scripts/UI/pause_menu.gd" id="1_8rf44"]
+[ext_resource type="Texture2D" uid="uid://drga56f6vbcgj" path="res://Assets/Sprites/small_snow.png" id="1_rrvs5"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_r2i2h"]
+bg_color = Color(0.14117648, 0.09019608, 0.2, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 4
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+corner_detail = 1
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_oykix"]
+bg_color = Color(0.09019608, 0.05490196, 0.12941177, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 4
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+corner_detail = 1
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kdnb7"]
+bg_color = Color(0.22745098, 0.13333334, 0.32156864, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 4
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+corner_detail = 1
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_b1dhq"]
+bg_color = Color(0.101960786, 0.07058824, 0.08627451, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 4
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+corner_detail = 1
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rrvs5"]
+bg_color = Color(0.2, 0.105882354, 0.14117648, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 4
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+corner_detail = 1
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8rf44"]
+bg_color = Color(0.07058824, 0.043137256, 0.05490196, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 4
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+corner_detail = 1
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_8rf44"]
+particle_flag_disable_z = true
+emission_shape_scale = Vector3(1400, 5, 1)
+emission_shape = 3
+emission_box_extents = Vector3(1, 1, 1)
+direction = Vector3(0.3, 1, 0)
+spread = 15.0
+initial_velocity_min = 20.0
+initial_velocity_max = 50.0
+gravity = Vector3(10, 48, 0)
+scale_min = 0.7
+scale_max = 1.5
+color = Color(0.8784314, 0.9411765, 1, 0.7058824)
+turbulence_noise_strength = 2.0
+turbulence_noise_scale = 3.0
+
+[node name="PauseMenu" type="Control" unique_id=1872162356 node_paths=PackedStringArray("resume_button", "quit_to_main_menu_button", "snow_particle")]
+process_mode = 3
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_8rf44")
+resume_button = NodePath("CenterContainer/VBoxContainer/CenterContainer3/ResumeButton")
+quit_to_main_menu_button = NodePath("CenterContainer/VBoxContainer/CenterContainer4/QuitToMainMenuButton")
+snow_particle = NodePath("SnowParticlesGPU")
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=768360500]
+process_mode = 3
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -300.0
+offset_top = -300.0
+offset_right = 300.0
+offset_bottom = 300.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="CenterContainer" unique_id=598908306]
+process_mode = 3
+custom_minimum_size = Vector2(600, 600)
+layout_mode = 2
+size_flags_horizontal = 17
+size_flags_vertical = 17
+color = Color(0.654902, 0.92156863, 0.9490196, 0.56078434)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer" unique_id=1838649154]
+process_mode = 3
+layout_mode = 2
+
+[node name="Label" type="Label" parent="CenterContainer/VBoxContainer" unique_id=1292195336]
+process_mode = 3
+layout_mode = 2
+theme_override_font_sizes/font_size = 64
+text = "Pause Menu"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="VSplitContainer4" type="VSplitContainer" parent="CenterContainer/VBoxContainer" unique_id=540235856]
+process_mode = 3
+custom_minimum_size = Vector2(0, 80)
+layout_mode = 2
+
+[node name="CenterContainer3" type="CenterContainer" parent="CenterContainer/VBoxContainer" unique_id=530349886]
+process_mode = 3
+layout_mode = 2
+
+[node name="ResumeButton" type="Button" parent="CenterContainer/VBoxContainer/CenterContainer3" unique_id=1000848921]
+process_mode = 3
+custom_minimum_size = Vector2(400, 80)
+layout_mode = 2
+theme_override_font_sizes/font_size = 48
+theme_override_styles/normal = SubResource("StyleBoxFlat_r2i2h")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_oykix")
+theme_override_styles/hover = SubResource("StyleBoxFlat_kdnb7")
+text = "Resume"
+
+[node name="VSplitContainer5" type="VSplitContainer" parent="CenterContainer/VBoxContainer" unique_id=2013762109]
+process_mode = 3
+custom_minimum_size = Vector2(0, 24)
+layout_mode = 2
+
+[node name="CenterContainer4" type="CenterContainer" parent="CenterContainer/VBoxContainer" unique_id=378382718]
+process_mode = 3
+layout_mode = 2
+
+[node name="QuitToMainMenuButton" type="Button" parent="CenterContainer/VBoxContainer/CenterContainer4" unique_id=1399680787]
+process_mode = 3
+custom_minimum_size = Vector2(400, 80)
+layout_mode = 2
+theme_override_font_sizes/font_size = 48
+theme_override_styles/normal = SubResource("StyleBoxFlat_b1dhq")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_rrvs5")
+theme_override_styles/hover = SubResource("StyleBoxFlat_8rf44")
+text = "Quit To Main Menu"
+
+[node name="SnowParticlesGPU" type="GPUParticles2D" parent="." unique_id=2004699870]
+process_mode = 3
+position = Vector2(941, -60)
+emitting = false
+amount = 400
+texture = ExtResource("1_rrvs5")
+lifetime = 7.0
+preprocess = 2.5
+process_material = SubResource("ParticleProcessMaterial_8rf44")

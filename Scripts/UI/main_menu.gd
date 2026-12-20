@@ -28,6 +28,8 @@ func stdio_button_pressed() -> void:
 	buttons_lock()
 	await delay()
 	OS.shell_open("https://mrcode-10.github.io/my-awesome-site/")
+	for button : Button in [play_button , studio_button , quit_game_button]:
+		button.disabled = true
 
 
 func quit_game_button_pressed() -> void:
