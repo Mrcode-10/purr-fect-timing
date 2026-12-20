@@ -5,7 +5,8 @@
 [ext_resource type="Texture2D" uid="uid://cae04gkwvb31j" path="res://Assets/Sprites/BG.png" id="1_i2xx2"]
 [ext_resource type="Shader" uid="uid://gvgdtion8vui" path="res://Shader/back_ground.gdshader" id="1_o14dv"]
 [ext_resource type="Texture2D" uid="uid://ddw1vnei32ry5" path="res://Assets/Sprites/simple_line32.png" id="4_u7lva"]
-[ext_resource type="Texture2D" uid="uid://drga56f6vbcgj" path="res://Assets/Sprites/small_snow.png" id="5_mrfpk"]
+[ext_resource type="Texture2D" uid="uid://bvy7o5xumaisf" path="res://Assets/Sprites/stdudio_logo_chrismas.png" id="7_gih0s"]
+[ext_resource type="PackedScene" uid="uid://4e3sawfplg8y" path="res://Scenes/snow_particles_gpu.tscn" id="7_k33u3"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_o14dv"]
 shader = ExtResource("1_o14dv")
@@ -123,22 +124,6 @@ corner_radius_bottom_right = 4
 corner_radius_bottom_left = 4
 corner_detail = 1
 
-[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_u7lva"]
-particle_flag_disable_z = true
-emission_shape_scale = Vector3(1400, 5, 1)
-emission_shape = 3
-emission_box_extents = Vector3(1, 1, 1)
-direction = Vector3(0.3, 1, 0)
-spread = 15.0
-initial_velocity_min = 20.0
-initial_velocity_max = 50.0
-gravity = Vector3(10, 48, 0)
-scale_min = 0.7
-scale_max = 1.5
-color = Color(0.8784314, 0.9411765, 1, 0.7058824)
-turbulence_noise_strength = 2.0
-turbulence_noise_scale = 3.0
-
 [node name="MainMenu" type="Control" unique_id=1970021351 node_paths=PackedStringArray("play_button", "studio_button", "quit_game_button", "snow_particle")]
 layout_mode = 3
 anchors_preset = 15
@@ -247,11 +232,21 @@ theme_override_styles/pressed = SubResource("StyleBoxFlat_jewm6")
 theme_override_styles/hover = SubResource("StyleBoxFlat_wqme5")
 text = "Quit Game"
 
-[node name="SnowParticlesGPU" type="GPUParticles2D" parent="." unique_id=1720490604]
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=982187864]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -64.0
+offset_right = 64.0
+grow_vertical = 0
+theme_override_constants/margin_left = 40
+theme_override_constants/margin_bottom = 40
+
+[node name="TextureRect" type="TextureRect" parent="MarginContainer" unique_id=1330443594]
+custom_minimum_size = Vector2(200, 200)
+layout_mode = 2
+texture = ExtResource("7_gih0s")
+
+[node name="SnowParticlesGPU" parent="." unique_id=1171636588 instance=ExtResource("7_k33u3")]
 position = Vector2(941, -60)
-emitting = false
-amount = 400
-texture = ExtResource("5_mrfpk")
-lifetime = 7.0
-preprocess = 2.5
-process_material = SubResource("ParticleProcessMaterial_u7lva")

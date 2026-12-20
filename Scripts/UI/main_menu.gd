@@ -18,17 +18,20 @@ func _ready() -> void:
 
 #---------------------------------- Button Pressed Handle
 func play_game_button_pressed() -> void:
+	buttons_lock()
 	await delay()
 	# TODO change this to level1
 	get_tree().change_scene_to_file("res://Test/test.tscn")
 
 
 func stdio_button_pressed() -> void:
+	buttons_lock()
 	await delay()
 	OS.shell_open("https://mrcode-10.github.io/my-awesome-site/")
 
 
 func quit_game_button_pressed() -> void:
+	buttons_lock()
 	await delay()
 	get_tree().quit()
 
