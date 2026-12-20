@@ -6,6 +6,7 @@ var can_use_buttons : bool = false
 
 func _ready() -> void:
 	preparation_snow_paricle()
+	await get_tree().create_timer(1).timeout
 	can_use_buttons = true
 
 
