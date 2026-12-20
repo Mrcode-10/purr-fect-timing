@@ -1,0 +1,135 @@
+[gd_scene format=3 uid="uid://b3tkmem3n0eso"]
+
+[ext_resource type="PackedScene" uid="uid://4e3sawfplg8y" path="res://Scenes/snow_particles_gpu.tscn" id="1_okthw"]
+[ext_resource type="Script" uid="uid://dino3sf1fp3ht" path="res://Scripts/UI/splash.gd" id="1_ut4j4"]
+[ext_resource type="Texture2D" uid="uid://d0l0y5y25keo4" path="res://Assets/Sprites/stdio_logo_big_v2.png" id="2_ut4j4"]
+[ext_resource type="AudioStream" uid="uid://b2brqcccqe386" path="res://Assets/Audioes/winter rock.mp3" id="4_mgcp0"]
+
+[sub_resource type="Animation" id="Animation_ut4j4"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("VBoxContainer/Label:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("VBoxContainer/CenterContainer/TextureRect:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_mgcp0"]
+resource_name = "animation"
+length = 10.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("VBoxContainer/Label:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1.5, 8.5, 10),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("VBoxContainer/CenterContainer/TextureRect:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1.5, 8.5, 10),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_px6j6"]
+_data = {
+&"RESET": SubResource("Animation_ut4j4"),
+&"animation": SubResource("Animation_mgcp0")
+}
+
+[node name="Splash" type="Control" unique_id=1459175502 node_paths=PackedStringArray("animation_player", "snow")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_ut4j4")
+animation_player = NodePath("AnimationPlayer")
+snow = NodePath("SnowParticlesGPU")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=456288924]
+libraries/ = SubResource("AnimationLibrary_px6j6")
+autoplay = &"animation"
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=610177565]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.05882353, 0.101960786, 0.18039216, 1)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1104964943]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="CenterContainer" type="CenterContainer" parent="VBoxContainer" unique_id=1561008656]
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/CenterContainer" unique_id=373389056]
+modulate = Color(1, 1, 1, 0)
+custom_minimum_size = Vector2(400, 400)
+layout_mode = 2
+texture = ExtResource("2_ut4j4")
+
+[node name="VSplitContainer" type="VSplitContainer" parent="VBoxContainer" unique_id=297295621]
+custom_minimum_size = Vector2(0, 20)
+layout_mode = 2
+
+[node name="Label" type="Label" parent="VBoxContainer" unique_id=531764224]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 64
+text = "Shadow Core Studio
+Mani Ebrahimi"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="SnowParticlesGPU" parent="." unique_id=1171636588 instance=ExtResource("1_okthw")]
+position = Vector2(962, -4)
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=45253561]
+stream = ExtResource("4_mgcp0")
+autoplay = true
+parameters/looping = true
