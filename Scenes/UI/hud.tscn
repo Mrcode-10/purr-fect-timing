@@ -1,0 +1,52 @@
+[gd_scene format=3 uid="uid://dlxpsa4wpl4e2"]
+
+[ext_resource type="Script" uid="uid://b1iwo2cn4bjww" path="res://Scripts/UI/hud.gd" id="1_sprlj"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wkk6c"]
+bg_color = Color(0.23137255, 0.47843137, 0.5803922, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+corner_detail = 1
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sprlj"]
+bg_color = Color(0.39215687, 0.76862746, 0.83137256, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+corner_detail = 1
+
+[node name="HUD" type="Control" unique_id=289849837 node_paths=PackedStringArray("progress_bar")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_sprlj")
+progress_bar = NodePath("MarginContainer/ProgressBar")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1414937101]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+theme_override_constants/margin_left = 40
+theme_override_constants/margin_top = 40
+
+[node name="ProgressBar" type="ProgressBar" parent="MarginContainer" unique_id=65712091]
+custom_minimum_size = Vector2(800, 40)
+layout_mode = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_wkk6c")
+theme_override_styles/fill = SubResource("StyleBoxFlat_sprlj")
+value = 50.0
+show_percentage = false
