@@ -1,0 +1,257 @@
+[gd_scene format=3 uid="uid://cbfyg7t0jdpov"]
+
+[ext_resource type="Script" uid="uid://yjo6pj66glfp" path="res://Scripts/UI/main_menu.gd" id="1_4pqbp"]
+[ext_resource type="Texture2D" uid="uid://nyqqk37lgxdk" path="res://Assets/Sprites/Xmas_Decorations.png" id="1_5wsvm"]
+[ext_resource type="Texture2D" uid="uid://cae04gkwvb31j" path="res://Assets/Sprites/BG.png" id="1_i2xx2"]
+[ext_resource type="Shader" uid="uid://gvgdtion8vui" path="res://Shader/back_ground.gdshader" id="1_o14dv"]
+[ext_resource type="Texture2D" uid="uid://ddw1vnei32ry5" path="res://Assets/Sprites/simple_line32.png" id="4_u7lva"]
+[ext_resource type="Texture2D" uid="uid://drga56f6vbcgj" path="res://Assets/Sprites/small_snow.png" id="5_mrfpk"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_o14dv"]
+shader = ExtResource("1_o14dv")
+shader_parameter/pixel_size = 128.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5wsvm"]
+atlas = ExtResource("1_5wsvm")
+region = Rect2(208, 96, 48, 80)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_o14dv"]
+bg_color = Color(0.41568628, 0.105882354, 0.6039216, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 4
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+corner_detail = 1
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mrfpk"]
+bg_color = Color(0.2901961, 0.078431375, 0.54901963, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 4
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+corner_detail = 1
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_u7lva"]
+bg_color = Color(0.5568628, 0.14117648, 0.6666667, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 4
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+corner_detail = 1
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4pqbp"]
+bg_color = Color(0.07058824, 0.07058824, 0.09411765, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 4
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+corner_detail = 1
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_k33u3"]
+bg_color = Color(0.043137256, 0.043137256, 0.05490196, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 4
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+corner_detail = 1
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gih0s"]
+bg_color = Color(0.11764706, 0.105882354, 0.16078432, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 4
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+corner_detail = 1
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lrjdf"]
+bg_color = Color(0.13725491, 0.05490196, 0.07450981, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 4
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+corner_detail = 1
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jewm6"]
+bg_color = Color(0.08627451, 0.02745098, 0.039215688, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 4
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+corner_detail = 1
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wqme5"]
+bg_color = Color(0.36078432, 0.08627451, 0.14117648, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 4
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+corner_detail = 1
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_u7lva"]
+particle_flag_disable_z = true
+emission_shape_scale = Vector3(1400, 5, 1)
+emission_shape = 3
+emission_box_extents = Vector3(1, 1, 1)
+direction = Vector3(0.3, 1, 0)
+spread = 15.0
+initial_velocity_min = 20.0
+initial_velocity_max = 50.0
+gravity = Vector3(10, 48, 0)
+scale_min = 0.7
+scale_max = 1.5
+color = Color(0.8784314, 0.9411765, 1, 0.7058824)
+turbulence_noise_strength = 2.0
+turbulence_noise_scale = 3.0
+
+[node name="MainMenu" type="Control" unique_id=1970021351 node_paths=PackedStringArray("play_button", "studio_button", "quit_game_button", "snow_particle")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_4pqbp")
+play_button = NodePath("VBoxContainer/CenterContainer/PlayButton")
+studio_button = NodePath("VBoxContainer/CenterContainer2/StudioButton")
+quit_game_button = NodePath("VBoxContainer/CenterContainer3/QuitGameButton")
+snow_particle = NodePath("SnowParticlesGPU")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=2122278342]
+material = SubResource("ShaderMaterial_o14dv")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_i2xx2")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=974431733]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -31.5
+offset_right = 20.0
+offset_bottom = 31.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 4
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer" unique_id=296940387]
+custom_minimum_size = Vector2(400, 400)
+layout_mode = 2
+texture = SubResource("AtlasTexture_5wsvm")
+
+[node name="VSplitContainer" type="VSplitContainer" parent="VBoxContainer" unique_id=1467453934]
+custom_minimum_size = Vector2(0, 12)
+layout_mode = 2
+
+[node name="Label" type="Label" parent="VBoxContainer" unique_id=1938702857]
+layout_mode = 2
+theme_override_font_sizes/font_size = 80
+text = "Purr-Fect Timing"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TextureRect2" type="TextureRect" parent="VBoxContainer" unique_id=776198373]
+custom_minimum_size = Vector2(400, 40)
+custom_maximum_size = Vector2(-1, 40)
+layout_mode = 2
+texture = ExtResource("4_u7lva")
+
+[node name="VSplitContainer2" type="VSplitContainer" parent="VBoxContainer" unique_id=2039484877]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+
+[node name="CenterContainer" type="CenterContainer" parent="VBoxContainer" unique_id=1759834478]
+layout_mode = 2
+
+[node name="PlayButton" type="Button" parent="VBoxContainer/CenterContainer" unique_id=2010854965]
+custom_minimum_size = Vector2(400, 80)
+layout_mode = 2
+theme_override_font_sizes/font_size = 48
+theme_override_styles/normal = SubResource("StyleBoxFlat_o14dv")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_mrfpk")
+theme_override_styles/hover = SubResource("StyleBoxFlat_u7lva")
+text = "Play Game"
+
+[node name="VSplitContainer3" type="VSplitContainer" parent="VBoxContainer" unique_id=1986242583]
+custom_minimum_size = Vector2(0, 24)
+layout_mode = 2
+
+[node name="CenterContainer2" type="CenterContainer" parent="VBoxContainer" unique_id=740204524]
+layout_mode = 2
+
+[node name="StudioButton" type="Button" parent="VBoxContainer/CenterContainer2" unique_id=988159328]
+custom_minimum_size = Vector2(400, 80)
+layout_mode = 2
+theme_override_font_sizes/font_size = 48
+theme_override_styles/normal = SubResource("StyleBoxFlat_4pqbp")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_k33u3")
+theme_override_styles/hover = SubResource("StyleBoxFlat_gih0s")
+text = "Studio Site"
+
+[node name="VSplitContainer4" type="VSplitContainer" parent="VBoxContainer" unique_id=1911461521]
+custom_minimum_size = Vector2(0, 24)
+layout_mode = 2
+
+[node name="CenterContainer3" type="CenterContainer" parent="VBoxContainer" unique_id=1072552146]
+layout_mode = 2
+
+[node name="QuitGameButton" type="Button" parent="VBoxContainer/CenterContainer3" unique_id=1714160356]
+custom_minimum_size = Vector2(400, 80)
+layout_mode = 2
+theme_override_font_sizes/font_size = 48
+theme_override_styles/normal = SubResource("StyleBoxFlat_lrjdf")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_jewm6")
+theme_override_styles/hover = SubResource("StyleBoxFlat_wqme5")
+text = "Quit Game"
+
+[node name="SnowParticlesGPU" type="GPUParticles2D" parent="." unique_id=1720490604]
+position = Vector2(941, -60)
+emitting = false
+amount = 400
+texture = ExtResource("5_mrfpk")
+lifetime = 7.0
+preprocess = 2.5
+process_material = SubResource("ParticleProcessMaterial_u7lva")
